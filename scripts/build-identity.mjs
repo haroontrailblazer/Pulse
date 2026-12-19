@@ -6,8 +6,12 @@ export function buildIdentity(root = process.cwd()) {
   const hash = createHash("sha256");
   const content = (file) => {
     const bytes = readFileSync(join(root, file));
-    return /\.(?:jsx?|mjs|cjs|json|css|svg|html|java|xml|gradle|txt)$/.test(file)
-      ? bytes.toString("utf8").replaceAll("\r\n", "\n") : bytes;
+    // Every text file is LF-normalized, not a list of text extensions: a
+    // Windows checkout with core.autocrlf turns installer.nsh and
+    // manifest.webmanifest into CRLF, and an allowlist that missed them made the
+    // same commit hash differently on Windows and on Vercel.
+    return /\.(?:png|ico|jpe?g|gif|webp|woff2?|ttf|otf)$/i.test(file)
+      ? bytes : bytes.toString("utf8").replaceAll("\r\n", "\n");
   };
   const skip = new Set(["release-assets.json", "downloads", "marketing"]);
   function visit(relative) {
