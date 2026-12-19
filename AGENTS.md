@@ -25,7 +25,7 @@ released until all of the checks below pass.
 
    The Windows smoke test opens the portable EXE and confirms its bundled
    server responds at `127.0.0.1:47823`. The Android smoke test installs the
-   debug APK with `adb install -r`, starts `app.pulse.status/.MainActivity`, and
+   signed release APK from `releases/` with `adb install -r`, starts `app.pulse.status/.MainActivity`, and
    confirms the app process is running. The harness stops both after checking;
    use `-- --keep-native-open` only when a human needs to inspect the open apps.
    A missing device, failed install, failed app launch, or failed local server is

@@ -91,12 +91,12 @@ contractual:
   provider-published feeds and reports what they say. Their content, accuracy and
   availability belong to those providers. A feed that is wrong, stale or offline
   is a provider matter, not a Pulse vulnerability. Report feed problems upstream.
-- **The unsigned Windows EXE and the debug-signed Android APK.** This is a known,
-  documented property of how Pulse is distributed, recorded in
-  [docs/building.md](docs/building.md) and [docs/updates.md](docs/updates.md) —
-  not a finding. Reports amounting to
-  "SmartScreen warns about this executable" or "the APK is not signed with a
-  release key" will be closed as known.
+- **The unsigned Windows EXE.** This is a known, documented property of how
+  Pulse is distributed, recorded in [docs/building.md](docs/building.md) and
+  [docs/updates.md](docs/updates.md) — not a finding. Reports amounting to
+  "SmartScreen warns about this executable" will be closed as known. (Up to
+  1.0.30 the APK was a debuggable, debug-signed build; 1.0.31 replaced it with a
+  release build signed with the Pulse release key.)
 - **Anything requiring physical access to an unlocked device**, or an attacker who
   can already run code as the user on that machine.
 - Automated scanner output with no demonstrated impact on this codebase.

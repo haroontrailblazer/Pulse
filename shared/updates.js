@@ -23,6 +23,13 @@
 // forever. verify-native-builds.mjs proves both packages carry that copy.
 export const latestManifestUrl = "https://www.pulses4u.in/latest.json";
 
+// Where an installer may come from, and what it may be called. The name is used
+// as a file name on disk and the Windows file is then run, so a name carrying a
+// path ("..\\Startup\\...") or a URL on another host must be refused rather than
+// trusted because the manifest happened to say so. PulseUpdate.java mirrors both.
+export const DOWNLOAD_PREFIX = "https://www.pulses4u.in/downloads/";
+const ASSET_SUFFIX = { android: "-Android.apk", windows: "-Windows.exe" };
+
 /** The hour, in the reader's own timezone, that the daily check runs at. */
 export const CHECK_HOUR = 8;
 
@@ -95,11 +102,16 @@ export function readUpdate(manifest, platform, running) {
   if (!newerVersion(manifest.version, running)) return null;
   const asset = manifest.assets && manifest.assets[platform];
   if (!asset || typeof asset !== "object") return null;
-  if (typeof asset.url !== "string" || !asset.url.startsWith("https://"))
+  // The filename has to be exactly this platform's installer for the version the
+  // manifest claims: no other version, no folders, nothing for another platform.
+  if (!ASSET_SUFFIX[platform]) return null;
+  if (asset.name !== `Pulse-${manifest.version}${ASSET_SUFFIX[platform]}`)
     return null;
-  // The filename has to name the version the manifest claims, or the two halves
-  // of the manifest disagree and there is no way to tell which one is wrong.
-  if (typeof asset.name !== "string" || !asset.name.includes(manifest.version))
+  if (
+    typeof asset.url !== "string" ||
+    !asset.url.startsWith(DOWNLOAD_PREFIX) ||
+    !asset.url.endsWith(`/${asset.name}`)
+  )
     return null;
   // A size is shown to the reader before they spend mobile data on it, so a
   // value that is not a whole number of bytes is not shown at all.

@@ -1,16 +1,16 @@
 {
-  "version": "1.0.30",
+  "version": "1.0.31",
   "assets": [
     {
-      "name": "Pulse-1.0.30-Android.apk",
-      "bytes": 6238982,
-      "sha256": "8aa43b4288cbf160e6d320e93b501afa1e415e26f739552cf047bc66126585cc"
+      "name": "Pulse-1.0.31-Android.apk",
+      "bytes": 4319428,
+      "sha256": "1ab6429098b6fe4b99e65bd2d2988710338e80a2334d1091c5ce797fd9488c41"
     },
     {
-      "name": "Pulse-1.0.30-Windows.exe",
-      "bytes": 118675350,
-      "sha256": "0e6397c67442c9a6a6ba6a6f70385dfd2f58a89ed5dcfed916603555657d3138"
+      "name": "Pulse-1.0.31-Windows.exe",
+      "bytes": 128058459,
+      "sha256": "c061712f324d341b653fc066cba3c1c0ac1e9edfbc7c65a43a0b26f844531d9a"
     }
   ],
-  "sourceHash": "a5ad5e5e94b803ffc5636cbbd017d8dfb9960e4be2d0bee65033f521e1bfa9e8"
+  "sourceHash": "293b2bea95ca6b810d44823a3aee93e520de1866b0c171b600e1e66df7484b72"
 }

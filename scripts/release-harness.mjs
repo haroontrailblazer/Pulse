@@ -306,10 +306,11 @@ async function smokeAndroid(contract, serial, keepOpen) {
     );
   if (!connected.includes(selected))
     throw new Error(`Android device ${selected} is not connected and authorized`);
-  const debugApk = join(root, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk");
-  assert.ok(existsSync(debugApk), "Android debug APK is missing after build");
+  // The signed release APK that ships, not a build-output copy of it.
+  const releaseApk = join(root, "releases", `Pulse-${contract.version}-Android.apk`);
+  assert.ok(existsSync(releaseApk), "Android release APK is missing after build");
   const target = ["-s", selected];
-  await runAdb(adb, [...target, "install", "-r", debugApk], "install Android APK");
+  await runAdb(adb, [...target, "install", "-r", releaseApk], "install Android APK");
   try {
     const started = await runAdb(
       adb,

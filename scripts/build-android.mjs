@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { resolve, join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 
 const root = resolve(import.meta.dirname, "..");
 const toolchain = join(root, ".cache", "android-toolchain");
@@ -47,6 +47,17 @@ if (Number(version) < 21 || !version) {
   );
   process.exit(1);
 }
+// The release key lives outside the repo; android/app/build.gradle reads the
+// same file. A missing key is a stop, never a silent fall back to a debug build.
+const signing =
+  process.env.PULSE_SIGNING ||
+  join(homedir(), ".pulse-signing", "pulse-release.properties");
+if (!existsSync(signing)) {
+  console.error(
+    `Release signing file not found: ${signing}. Set PULSE_SIGNING to a properties file with storeFile, storePassword, keyAlias and keyPassword.`,
+  );
+  process.exit(1);
+}
 const androidUser = join(toolchain, "user");
 mkdirSync(androidUser, { recursive: true });
 writeFileSync(
@@ -58,6 +69,7 @@ const env = {
   JAVA_HOME: javaHome,
   ANDROID_HOME: sdk,
   ANDROID_USER_HOME: androidUser,
+  PULSE_SIGNING: signing,
   GRADLE_USER_HOME:
     process.env.GRADLE_USER_HOME ||
     (process.platform === "win32"
@@ -67,8 +79,8 @@ const env = {
 const args = [
   "-p",
   "android",
-  "assembleDebug",
-  "testDebugUnitTest",
+  "assembleRelease",
+  "testReleaseUnitTest",
   "--no-daemon",
   "--max-workers=2",
   "--console=plain",
@@ -104,9 +116,9 @@ copyFileSync(
     "build",
     "outputs",
     "apk",
-    "debug",
-    "app-debug.apk",
+    "release",
+    "app-release.apk",
   ),
   output,
 );
-console.log(`\nInstallable development APK: ${output}`);
+console.log(`\nSigned release APK: ${output}`);

@@ -297,6 +297,57 @@
     },
     {
       "running": "1.0.20",
+      "platform": "windows",
+      "manifest": {
+        "version": "1.0.21",
+        "assets": {
+          "windows": {
+            "name": "..\\..\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Pulse-1.0.21-Windows.exe",
+            "bytes": 118675350,
+            "sha256": "a6b6c69934b86187714bcce9982d5da737ce587f9a462ed276443dcdb8e72ba6",
+            "url": "https://www.pulses4u.in/downloads/v1.0.21/Pulse-1.0.21-Windows.exe"
+          }
+        }
+      },
+      "accepted": false,
+      "why": "the name becomes a file on disk, so it can never carry a folder"
+    },
+    {
+      "running": "1.0.20",
+      "platform": "android",
+      "manifest": {
+        "version": "1.0.21",
+        "assets": {
+          "android": {
+            "name": "Pulse-1.0.21-Android.apk",
+            "bytes": 6099879,
+            "sha256": "a6b6c69934b86187714bcce9982d5da737ce587f9a462ed276443dcdb8e72ba6",
+            "url": "https://downloads.example.com/v1.0.21/Pulse-1.0.21-Android.apk"
+          }
+        }
+      },
+      "accepted": false,
+      "why": "an installer is only ever fetched from Pulse's own download folder"
+    },
+    {
+      "running": "1.0.20",
+      "platform": "windows",
+      "manifest": {
+        "version": "1.0.21",
+        "assets": {
+          "windows": {
+            "name": "Pulse-1.0.21-Windows.exe",
+            "bytes": 118675350,
+            "sha256": "a6b6c69934b86187714bcce9982d5da737ce587f9a462ed276443dcdb8e72ba6",
+            "url": "https://www.pulses4u.in/downloads/v1.0.21/Pulse-1.0.21-Android.apk"
+          }
+        }
+      },
+      "accepted": false,
+      "why": "the URL has to name the same file the manifest names"
+    },
+    {
+      "running": "1.0.20",
       "platform": "android",
       "manifest": { "version": "1.0.21" },
       "accepted": false,

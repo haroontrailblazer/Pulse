@@ -24,7 +24,7 @@ npm.cmd run build:android
 npm.cmd run android:open
 ```
 
-APK output: `releases/Pulse-<version>-Android.apk` (also in `android/app/build/outputs/apk/debug/app-debug.apk`). This is a debug-signed APK for installation and testing. A production release APK/AAB requires your signing key. Do not commit signing secrets or keystores. The Android app fetches the allowlisted public status feeds through native HTTP, including BOM-aware decoding for AWS and XML support for Azure, so it does not depend on a localhost server or browser CORS.
+APK output: `releases/Pulse-<version>-Android.apk` (also in `android/app/build/outputs/apk/release/app-release.apk`). This is a non-debuggable release build signed with the Pulse release key. The build reads the key from a properties file outside the repo (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`): `PULSE_SIGNING` names it, defaulting to `%USERPROFILE%\.pulse-signing\pulse-release.properties`, and the build stops when it is missing. Back that folder up: a build signed with any other key cannot update an installed Pulse. Do not commit signing secrets or keystores. The Android app fetches the allowlisted public status feeds through native HTTP, including BOM-aware decoding for AWS and XML support for Azure, so it does not depend on a localhost server or browser CORS.
 
 ## Verification
 

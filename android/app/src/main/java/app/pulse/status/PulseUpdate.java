@@ -31,6 +31,8 @@ final class PulseUpdate {
      * report "up to date" forever.
      */
     static final String MANIFEST = "https://www.pulses4u.in/latest.json";
+    /** The only place an installer may be fetched from. Mirrors shared/updates.js. */
+    static final String DOWNLOAD_PREFIX = "https://www.pulses4u.in/downloads/";
 
     private PulseUpdate() {}
 
@@ -101,8 +103,12 @@ final class PulseUpdate {
         JSONObject asset = assets == null ? null : assets.optJSONObject(platform);
         if (asset == null) return null;
         String url = asset.optString("url", ""), name = asset.optString("name", "");
-        if (!url.startsWith("https://")) return null;
-        if (!name.contains(version)) return null;
+        // Exactly this platform's installer for this version, from Pulse's own
+        // download folder -- the same rule as shared/updates.js.
+        String suffix = "android".equals(platform) ? "-Android.apk"
+            : "windows".equals(platform) ? "-Windows.exe" : null;
+        if (suffix == null || !name.equals("Pulse-" + version + suffix)) return null;
+        if (!url.startsWith(DOWNLOAD_PREFIX) || !url.endsWith("/" + name)) return null;
         // opt() and an integer check rather than optLong, which would quietly
         // coerce a JSON 1.5 to 1 where the JavaScript side rejects it. Agreeing on
         // good manifests and disagreeing on malformed ones is exactly the drift a

@@ -42,7 +42,7 @@ Installers: [pulses4u.in/#download](https://www.pulses4u.in/#download) &middot; 
 
 Each release publishes SHA-256 digests for both installers, at [`SHA256SUMS.txt`](https://github.com/haroontrailblazer/Pulse/releases/latest) and in [`shared/release-assets.json`](shared/release-assets.json). Verify before running.
 
-Two things stated plainly: **the Windows EXE is unsigned** — Windows SmartScreen will warn you — and **the APK is debug-signed**, not release-signed. Code-signing certificates are not configured for this project. Check the digests.
+Stated plainly: **the Windows EXE is unsigned** — Windows SmartScreen will warn you, because no code-signing certificate is configured for this project. Check the digests. From 1.0.31 the APK is a release build signed with the Pulse release key; 1.0.30 and earlier were debug builds, so moving from those to 1.0.31 means uninstalling the old Pulse first (carry your watchlist across with a transfer code).
 
 ## Features
 

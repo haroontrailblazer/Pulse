@@ -112,12 +112,19 @@ packaged path exceeds what an upgrade rename can carry, budgeted for a
 running: 24.9 seconds, the app relaunched, and its local server answering.
 
 Self-update on Android only works while releases keep being signed with the same
-key. The APK is debug-signed from `.cache/android-toolchain/user/debug.keystore`,
-and `.gitignore` excludes `.cache/`, `*.jks` and `*.keystore`, so that key lives on
-one machine. A build from a different key cannot replace an installed Pulse --
-verified, `INSTALL_FAILED_UPDATE_INCOMPATIBLE` -- and the reader would have to
-uninstall first, losing their watchlist. Back that key up, or move to a release
-key, before this feature is in anyone's hands.
+key. Up to 1.0.30 the APK was a debuggable build signed with a machine-local debug
+key, and that key was lost with the machine's `.cache/`. From 1.0.31 the APK is a
+release build signed with the Pulse release key, kept outside the repo in
+`%USERPROFILE%\.pulse-signing\` (see docs/building.md). A build from a different
+key cannot replace an installed Pulse -- verified, `INSTALL_FAILED_UPDATE_INCOMPATIBLE`
+-- so 1.0.30 readers uninstall once, after carrying their watchlist across with a
+transfer code. Back the release key up; losing it repeats this for every reader.
+
+The manifest is also only trusted so far: an installer must be named exactly
+`Pulse-<version>-Android.apk` or `Pulse-<version>-Windows.exe` and must come from
+`https://www.pulses4u.in/downloads/`. The name becomes a file on disk and the
+Windows file is then run, so a name carrying a folder or a URL on another host is
+refused by both `shared/updates.js` and `PulseUpdate.java`.
 The decisions are made twice -- the Android run happens with no WebView alive, so
 Java makes them -- and `shared/update-cases.json` is one truth table that both
 `tests/updates.test.js` and `PulseUpdateTest.java` are asserted against. Since
